@@ -15,14 +15,14 @@ jobs:
       RELEASE_TYPE: ${{ matrix.release_type }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
       - name: Init Hermit
         run: ./bin/hermit env -r >> $GITHUB_ENV
       - name: Test
         run: |
           gradle clean test --stacktrace
       - name: Get Test report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         if: always()
         with:
           name: test-reports-${{matrix.release_type}}
@@ -39,7 +39,7 @@ jobs:
       VERIFY_VERSIONS: new
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
       - name: Init Hermit
         run: ./bin/hermit env -r >> $GITHUB_ENV
       - name: Plugin verification
@@ -52,7 +52,7 @@ jobs:
       VERIFY_VERSIONS: old
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
       - name: Init Hermit
         run: ./bin/hermit env -r >> $GITHUB_ENV
       - name: Plugin verification
